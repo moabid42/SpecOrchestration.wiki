@@ -3,7 +3,7 @@
 Use Git, a POSIX shell and Go 1.26.12 on macOS or Linux. Choose a directory outside an existing Git repository. The installer builds the checked-out source with the Go toolchain pinned in `.go-version`.
 
 ```sh
-git clone --branch v0.1.0 https://github.com/moabid42/SpecOrchestration.git
+git clone --branch main https://github.com/moabid42/SpecOrchestration.git
 cd SpecOrchestration
 ./scripts/install.sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -12,7 +12,9 @@ spor --version
 spor doctor
 ```
 
-Expect `spor 0.1.0` followed by the build revision. The installer places the binary and a SHA-256 receipt in `$HOME/.local/bin`. The PATH change lasts for this shell. If another tool owns the command name, choose a separate prefix.
+Check the version and build revision against the checkout. The wiki uses 0.2.x commands. If upgrading from 0.1.x, [replace free-text tasks with actions](https://github.com/moabid42/SpecOrchestration/wiki/Task-context) and [update the project integration](https://github.com/moabid42/SpecOrchestration/wiki/Verification#update-and-uninstall).
+
+The installer places the binary and a SHA-256 receipt in `$HOME/.local/bin`. The PATH change lasts for this shell. If another tool owns the command name, choose a separate prefix.
 
 ```sh
 PREFIX="$HOME/.local/spor-tools" ./scripts/install.sh

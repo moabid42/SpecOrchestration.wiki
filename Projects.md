@@ -30,12 +30,24 @@ git status --short
 spor verify .
 ```
 
-Inspect the generated files before committing. A pre-existing hook or custom hooks path can block installation. Preserve team settings and reconcile the conflict explicitly.
+Inspect the generated files before committing. Verification needs a reviewed `scripts/verify.sh` or a Go module. A pre-existing hook or custom hooks path can block installation. Preserve team settings and reconcile the conflict explicitly.
+
+## Add a Go foundation to a managed repository
+
+**Requires 0.2.1.** Use `scaffold` at a Git root with Spor installed when you want Go tooling and verification without the sample app. Check `spor --help` for the command first. Preview with your chosen module name.
+
+```sh
+spor scaffold . --module example.org/invoices --dry-run
+```
+
+Inspect the proposed files. A differing target stops setup. To proceed, repeat the same command without `--dry-run` and run `spor verify .`. Keep a clean baseline so you can remove newly added files and restore the previous registry if needed.
 
 ## Codex integration
 
-Restart Codex after installing. The adapter manages a marked block in `AGENTS.md` or the existing `AGENTS.override.md`, registers `$update-standard` under `.agents/skills` and writes `.engineering/workflow.md`. New clones need `spor install --scope project` to activate local hooks.
+Restart Codex after installing. The adapter manages a marked block in `AGENTS.md` or the existing `AGENTS.override.md`, installs [project skills](https://github.com/moabid42/SpecOrchestration/blob/main/docs/skills.md) under `.agents/skills/` and writes `.engineering/workflow.md`. New clones need `spor install --scope project` to activate local hooks.
 
-For an unlisted stack, provide reviewed decisions and a POSIX verification script. The [custom adapter guide](https://github.com/moabid42/SpecOrchestration/blob/v0.1.0/docs/standards.md#new-technologies) explains the minimal setup and its limits.
+To see how a skill uses the CLI, run `spor skills explain spor-implement` and follow the [execution walkthrough](https://github.com/moabid42/SpecOrchestration/wiki/Architecture).
+
+For an unlisted stack, provide reviewed decisions and a POSIX verification script. The [custom adapter guide](https://github.com/moabid42/SpecOrchestration/blob/main/docs/standards.md#new-technologies) explains the minimal setup and its limits.
 
 [Resolve a task](https://github.com/moabid42/SpecOrchestration/wiki/Task-context) · [Wiki home](https://github.com/moabid42/SpecOrchestration/wiki/Home)

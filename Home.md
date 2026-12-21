@@ -1,26 +1,26 @@
-Welcome to the SpecOrchestration wiki!
+# SpecOrchestration
 
-`spor` is a local CLI for giving coding agents the engineering rules that apply to a particular change. It keeps reviewed guidance in the repository, selects it by task and path, and verifies the result with project checks.
+Spor gives a developer or coding agent the rules for the file and task at hand. A local command selects the guidance. The agent decides how to use it, and the project's own checks verify the work.
 
-**Start with [Installation](https://github.com/moabid42/SpecOrchestration/wiki/Installation)** for macOS or Linux. This guide covers [v0.1.0](https://github.com/moabid42/SpecOrchestration/tree/v0.1.0), the Go application profile and the Codex integration.
+[Install Spor](https://github.com/moabid42/SpecOrchestration/wiki/Installation) on macOS or Linux. These examples use the 0.2 command syntax. Run `spor --version` to check your build.
 
 | I want to… | Start here |
 | --- | --- |
+| Understand what runs, what gets saved and when Spor goes online | [Architecture and execution](https://github.com/moabid42/SpecOrchestration/wiki/Architecture) |
 | Run a working Go example | [Create a project](https://github.com/moabid42/SpecOrchestration/wiki/Projects#create-a-go-project) |
-| Use spor in an existing codebase | [Adopt a repository](https://github.com/moabid42/SpecOrchestration/wiki/Projects#adopt-an-existing-repository) |
-| See which instructions an agent gets | [Resolve task context](https://github.com/moabid42/SpecOrchestration/wiki/Task-context) |
+| Use Spor in an existing codebase | [Adopt a repository](https://github.com/moabid42/SpecOrchestration/wiki/Projects#adopt-an-existing-repository) |
+| Find out why a rule appeared or went missing | [Read a context trace](https://github.com/moabid42/SpecOrchestration/wiki/Task-context) |
 | Add a rule or undo a change | [Manage standards](https://github.com/moabid42/SpecOrchestration/wiki/Standards) |
 | Diagnose a failed check or update | [Verification and recovery](https://github.com/moabid42/SpecOrchestration/wiki/Verification) |
 
-## Try a task
+## Try a read-only lookup
 
-From the toolkit checkout, ask for a review of the CLI and then a README edit.
+From the toolkit checkout, ask which rules apply when explaining a CLI test.
 
 ```sh
-spor context --task "review CLI command handling" --path src --explain
-spor context --task "edit README wording" --path README.md --explain
+spor context --action explain --path src/context_test.go --tag cli --explain
 ```
 
-The first command selects Go formatting, command parsing and code review. The second selects documentation guidance. Both operate on the same repository.
+Look for CLI parsing, Go formatting and Go testing guidance, followed by one explanation checklist. Remove `--tag cli` and run it again. The parsing guide drops out because its trigger needs both `go` and `cli`.
 
-[Source code](https://github.com/moabid42/SpecOrchestration) · [Change history](https://github.com/moabid42/SpecOrchestration/blob/v0.1.0/CHANGELOG.md) · [Local verification record](https://github.com/moabid42/SpecOrchestration/blob/v0.1.0/docs/verification.md)
+[Source code](https://github.com/moabid42/SpecOrchestration) · [Change history](https://github.com/moabid42/SpecOrchestration/blob/main/CHANGELOG.md) · [Local verification record](https://github.com/moabid42/SpecOrchestration/blob/main/docs/verification.md)

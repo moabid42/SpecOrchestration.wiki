@@ -9,7 +9,9 @@ spor standards show --why go
 spor standards refresh --dry-run
 ```
 
-The last two commands inspect the rationale for the Go rule and preview source updates. For other stacks, use an ID from `spor context --explain`.
+The last two commands inspect the rationale for the Go rule and preview source updates. For other stacks, use an ID from a [context trace](https://github.com/moabid42/SpecOrchestration/wiki/Task-context#read-the-trace).
+
+The [architecture guide](https://github.com/moabid42/SpecOrchestration/wiki/Architecture#what-can-change-on-disk) explains when a lookup can write files or fetch a document.
 
 ## Where the records live
 
@@ -22,16 +24,16 @@ The last two commands inspect the rationale for the Go rule and preview source u
 | `overrides.yaml` and `rules/` | Explicit policy and versioned wording |
 | `history.json` | Applied policy changes and inverse edits |
 
-Pending research means a compatible reference still needs review. Pending requirements block verification. An agent can research a new technology and record an approved reference in a trusted library. The CLI fetches only configured URLs. See the [source review procedure](https://github.com/moabid42/SpecOrchestration/blob/v0.1.0/docs/standards.md).
+Pending research means a compatible reference still needs review. Pending requirements block verification. An agent can research a new technology and record an approved reference in a trusted library. The CLI fetches only configured URLs. See the [source review procedure](https://github.com/moabid42/SpecOrchestration/blob/main/docs/standards.md).
 
 ## Change a rule during a task
 
-In Codex, invoke `$update-standard` or say “Remember this for this repo.” To preview and apply a project requirement directly, run the following in a disposable project.
+In Codex, invoke `$update-standard` or say “Remember this for this repo.” To preview and apply a project requirement directly, run the following in the [disposable Go example](https://github.com/moabid42/SpecOrchestration/wiki/Projects#create-a-go-project).
 
 ```sh
 spor standards diff project require --when tests --id whitespace "Exercise a whitespace-only name."
 spor standards apply project require --when tests --id whitespace "Exercise a whitespace-only name."
-spor context --task "write tests" --path internal/greeting/greeting_test.go --explain
+spor context --action test --path internal/greeting/greeting_test.go --explain
 spor standards history project
 ```
 
